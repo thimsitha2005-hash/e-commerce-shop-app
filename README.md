@@ -1,31 +1,31 @@
-# Coffee Shop App
+# E-Commerce Shop App
 
-A Flutter mobile application focused on
-coffee shop UI development.
+A Flutter-based shopping application
+that integrates REST API and JSON data.
 
 ## Features
 
-- Login interface
-- Home screen
-- Product categories
+- Product listing
 - Product details
-- Shopping cart interface
-- Favorite screen
-- Profile screen
+- API integration
+- JSON data parsing
+- Screen navigation
+- Shopping interface
 
 ## Technologies
 
 - Flutter
 - Dart
-- Material Design
+- REST API
+- JSON
 
 ## Project Demo
 
-https://youtu.be/z0cWtQK9nRQ
+https://youtu.be/K8S6xJVQtMc
 
 ## Source Code
 
-https://github.com/thimsitha2005-hash/coffee-shop-app
+https://github.com/thimsitha2005-hash/e-commerce-shop-app
 
 ## Getting Started
 
