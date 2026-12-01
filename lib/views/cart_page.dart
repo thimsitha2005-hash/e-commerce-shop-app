@@ -142,7 +142,7 @@ class _CartPageState extends State<CartPage> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '\$${p.price}',
+                    '\$${p.price.toStringAsFixed(2)}',
                     style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -185,7 +185,7 @@ class _CartPageState extends State<CartPage> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Total: \$$total',
+              'Total: \$${total.toStringAsFixed(2)}',
               style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
