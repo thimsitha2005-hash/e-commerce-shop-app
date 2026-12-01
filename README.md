@@ -34,16 +34,16 @@ simulated and not sent to a real backend.
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/login.png" width="200" />
-  <img src="screenshots/home.png" width="200" />
-  <img src="screenshots/product.png" width="200" />
-  <img src="screenshots/product_detail.png" width="200" />
+  <img src="assets/screenshots/login.png" width="200" />
+  <img src="assets/screenshots/home.png" width="200" />
+  <img src="assets/screenshots/product.png" width="200" />
+  <img src="assets/screenshots/product_detail.png" width="200" />
 </p>
 <p align="center">
-  <img src="screenshots/cart.png" width="200" />
-  <img src="screenshots/checkout.png" width="200" />
-  <img src="screenshots/favorite.png" width="200" />
-  <img src="screenshots/profile.png" width="200" />
+  <img src="assets/screenshots/cart.png" width="200" />
+  <img src="assets/screenshots/checkout.png" width="200" />
+  <img src="assets/screenshots/favorite.png" width="200" />
+  <img src="assets/screenshots/profile.png" width="200" />
 </p>
 
 ## Getting Started
@@ -71,10 +71,12 @@ Android APK: see the [Releases](https://github.com/thimsitha2005-hash/e-commerce
 ```
 lib/
   config/     app configuration and preferences
-  model/      data models (Product, Category, Order)
-  services/   API, auth, cart, order, notification services
+  model/      data models (Product, Category, Order, app notification)
+  routes/     named route definitions
+  services/   API, auth, cart, order, notification services, favorite services, payment service, product services
   views/      screens
-  widgets/    reusable widgets
+  widgets/    reusable widgets (banner slider, product items, product search delegate, search sort bar, favorite button)
+  main.dart   app entry point
 ```
 
 ## Possible Improvements
