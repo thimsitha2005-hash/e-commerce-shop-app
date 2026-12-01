@@ -29,5 +29,31 @@ https://github.com/thimsitha2005-hash/coffee-shop-app
 
 ## Getting Started
 
-flutter pub get
-flutter run
+- flutter pub get
+- flutter run
+
+## Screenshots
+
+### Login Screen
+![Login](lib/screenshots/login.png)
+
+### Home Screen
+![Home](lib/screenshots/home.png)
+
+### Product Screen
+![Product](lib/screenshots/product.png)
+
+### Product Details
+![Product_Details](lib/screenshots/product_detail.png)
+
+### Cart Screen
+![Cart](lib/screenshots/cart.png)
+
+### Checkout Screen
+![Checkout](lib/screenshots/checkout.png)
+
+### Favorite Screen
+![Favorite](lib/screenshots/favorite.png)
+
+### Profile Screen
+![Profile](lib/screenshots/profile.png)
