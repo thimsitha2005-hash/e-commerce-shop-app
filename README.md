@@ -34,16 +34,20 @@ simulated and not sent to a real backend.
 ## Screenshots
 
 <p align="center">
-  <img src="assets/screenshots/login.png" width="200" />
-  <img src="assets/screenshots/home.png" width="200" />
-  <img src="assets/screenshots/product.png" width="200" />
-  <img src="assets/screenshots/product_detail.png" width="200" />
+  <img src="assets/screenshots/login.jpg" width="200" />
+  <img src="assets/screenshots/home.jpg" width="200" />
+  <img src="assets/screenshots/product.jpg" width="200" />
+  <img src="assets/screenshots/detail.jpg" width="200" />
 </p>
 <p align="center">
-  <img src="assets/screenshots/cart.png" width="200" />
-  <img src="assets/screenshots/checkout.png" width="200" />
-  <img src="assets/screenshots/favorite.png" width="200" />
-  <img src="assets/screenshots/profile.png" width="200" />
+  <img src="assets/screenshots/cart.jpg" width="200" />
+  <img src="assets/screenshots/checkout.jpg" width="200" />
+  <img src="assets/screenshots/favorite.jpg" width="200" />
+  <img src="assets/screenshots/profile.jpg" width="200" />
+  <img src="assets/screenshots/order.jpg" width="200" />
+  <img src="assets/screenshots/payment.jpg" width="200" />
+  <img src="assets/screenshots/setting.jpg" width="200" />
+  <img src="assets/screenshots/privacy_policy.jpg" width="200" />
 </p>
 
 ## Getting Started
