@@ -1,59 +1,89 @@
-# E-Commerce Shop App
+# E-Shop: Flutter E-Commerce App
 
-A Flutter-based shopping application
-that integrates REST API and JSON data.
+A Flutter shopping app with authentication, product browsing, cart and
+checkout, built on a REST API with JSON parsing.
+
+[▶ Watch the demo video](https://youtu.be/K8S6xJVQtMc)
 
 ## Features
 
-- Product listing
-- Product details
-- API integration
-- JSON data parsing
-- Screen navigation
-- Shopping interface
+- **Authentication**: login with token stored locally
+- **Home**: auto-play banner slider, categories, popular and new products
+- **Browse**: all products with search, sort by price, and category filter
+- **Product details**
+- **Favorites**: save and view favorite products
+- **Cart**: add, remove, change quantity, live total
+- **Checkout**: form validation, payment method selection, order summary
+- **Orders**: order history and order success page
+- **Notifications**: in-app notifications with unread badge
+- **Error handling**: loading states and retry on network failure
 
-## Technologies
+## Tech Stack
 
-- Flutter
-- Dart
-- REST API
-- JSON
+- Flutter and Dart
+- REST API with `http`
+- JSON parsing with `fromJson` models
+- Local storage with `shared_preferences`
+- State updates with `ListenableBuilder` / `ChangeNotifier` services
 
-## Project Demo
+## API
 
-https://youtu.be/K8S6xJVQtMc
-
-## Source Code
-
-https://github.com/thimsitha2005-hash/e-commerce-shop-app
-
-## Getting Started
-
-- flutter pub get
-- flutter run
+Data comes from [DummyJSON](https://dummyjson.com). Orders and payments are
+simulated and not sent to a real backend.
 
 ## Screenshots
 
-### Login Screen
-![Login](lib/screenshots/login.png)
+<p align="center">
+  <img src="screenshots/login.png" width="200" />
+  <img src="screenshots/home.png" width="200" />
+  <img src="screenshots/product.png" width="200" />
+  <img src="screenshots/product_detail.png" width="200" />
+</p>
+<p align="center">
+  <img src="screenshots/cart.png" width="200" />
+  <img src="screenshots/checkout.png" width="200" />
+  <img src="screenshots/favorite.png" width="200" />
+  <img src="screenshots/profile.png" width="200" />
+</p>
 
-### Home Screen
-![Home](lib/screenshots/home.png)
+## Getting Started
 
-### Product Screen
-![Product](lib/screenshots/product.png)
+**Prerequisites:** Flutter SDK installed ([guide](https://docs.flutter.dev/get-started/install)).
 
-### Product Details
-![Product_Details](lib/screenshots/product_detail.png)
+```bash
+git clone https://github.com/thimsitha2005-hash/e-commerce-shop-app.git
+cd e-commerce-shop-app
+flutter pub get
+flutter run
+```
 
-### Cart Screen
-![Cart](lib/screenshots/cart.png)
+**Test account**
 
-### Checkout Screen
-![Checkout](lib/screenshots/checkout.png)
+- Username: `emilys`
+- Password: `emilyspass`
 
-### Favorite Screen
-![Favorite](lib/screenshots/favorite.png)
+## Download
 
-### Profile Screen
-![Profile](lib/screenshots/profile.png)
+Android APK: see the [Releases](https://github.com/thimsitha2005-hash/e-commerce-shop-app/releases) page.
+
+## Project Structure
+
+```
+lib/
+  config/     app configuration and preferences
+  model/      data models (Product, Category, Order)
+  services/   API, auth, cart, order, notification services
+  views/      screens
+  widgets/    reusable widgets
+```
+
+## Possible Improvements
+
+- Real backend for orders and payments
+- State management with Provider or Riverpod
+- Unit and widget tests
+- Dark theme
+
+## Author
+
+Your Name · [GitHub](https://github.com/thimsitha2005-hash)
