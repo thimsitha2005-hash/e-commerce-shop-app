@@ -67,7 +67,7 @@ class _FavoritePageState extends State<FavoritePage> {
                 crossAxisCount: 2,
                 mainAxisSpacing: 15,
                 crossAxisSpacing: 15,
-                childAspectRatio: 0.90,
+                childAspectRatio: 0.75,
               ),
               itemBuilder: (context, index) {
                 return ProductItem(context, favorites[index]);

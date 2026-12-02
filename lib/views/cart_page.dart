@@ -23,10 +23,44 @@ class _CartPageState extends State<CartPage> {
   }
 
   Future<void> fetchProducts() async {
-    listProduct = await productService.getAllProducts();
-    setState(() {
-      isLoading = false;
-    });
+    try {
+      final products = await productService.getAllProducts();
+      if (!mounted) return;
+      setState(() {
+        listProduct = products;
+        isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => isLoading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not load products')),
+      );
+    }
+  }
+
+  Future<void> _confirmClearAll() async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Clear cart'),
+        content: const Text('Remove all items from your cart?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Clear', style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
+    );
+
+    if (confirm == true) {
+      await CartService.instance.clear();
+    }
   }
 
   @override
@@ -35,12 +69,24 @@ class _CartPageState extends State<CartPage> {
       appBar: AppBar(
         title: const Text(
           'Cart',
-          style: TextStyle(
-              fontWeight: .bold,
-              color: Colors.red),
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.red),
         ),
         centerTitle: true,
         automaticallyImplyLeading: false,
+        actions: [
+          ListenableBuilder(
+            listenable: CartService.instance,
+            builder: (context, _) {
+              final hasItems = listProduct
+                  .any((p) => CartService.instance.inCart(p.id));
+              return IconButton(
+                tooltip: 'Clear all',
+                onPressed: hasItems ? _confirmClearAll : null,
+                icon: const Icon(Icons.delete_sweep_outlined),
+              );
+            },
+          ),
+        ],
       ),
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -105,69 +151,117 @@ class _CartPageState extends State<CartPage> {
       ),
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
           boxShadow: const [BoxShadow(color: Colors.grey, blurRadius: 3)],
         ),
-        child: Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                p.images[0],
-                width: 80,
-                height: 80,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Image.asset(
-                  'assets/images/no_image.png',
-                  width: 80,
-                  height: 80,
+        child: SizedBox(
+          height: 84,
+          child: Row(
+            children: [
+              // Image
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.network(
+                  p.images.isNotEmpty ? p.images.first : p.thumbnail,
+                  width: 84,
+                  height: 84,
                   fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => Image.asset(
+                    'assets/images/no_image.png',
+                    width: 84,
+                    height: 84,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              const SizedBox(width: 12),
+
+              // Title and price
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      p.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 15, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      '\$${p.price.toStringAsFixed(2)}',
+                      style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.red),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+
+              // Right column: delete (top) and quantity pill (bottom)
+              Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text(
-                    p.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.bold),
+                  InkWell(
+                    borderRadius: BorderRadius.circular(20),
+                    onTap: () => cart.remove(p.id),
+                    child: Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: Colors.red.shade50,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.delete_outline,
+                          color: Colors.red, size: 20),
+                    ),
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '\$${p.price.toStringAsFixed(2)}',
-                    style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.red),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade100,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _qtyButton(Icons.remove, () => cart.decrease(p.id)),
+                        SizedBox(
+                          width: 24,
+                          child: Text(
+                            '$qty',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                                fontSize: 15, fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        _qtyButton(Icons.add, () => cart.add(p.id),
+                            color: Colors.red),
+                      ],
+                    ),
                   ),
                 ],
               ),
-            ),
-            Row(
-              children: [
-                IconButton(
-                  onPressed: () => cart.decrease(p.id),
-                  icon: const Icon(Icons.remove_circle_outline),
-                ),
-                Text('$qty',
-                    style: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.bold)),
-                IconButton(
-                  onPressed: () => cart.add(p.id),
-                  icon: const Icon(Icons.add_circle_outline, color: Colors.red),
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
+      ),
+    );
+  }
+
+  Widget _qtyButton(IconData icon, VoidCallback onTap, {Color? color}) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(20),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(6),
+        child: Icon(icon, size: 18, color: color ?? Colors.black87),
       ),
     );
   }

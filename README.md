@@ -3,7 +3,7 @@
 A Flutter shopping app with authentication, product browsing, cart and
 checkout, built on a REST API with JSON parsing.
 
-[▶ Watch the demo video](https://youtu.be/K8S6xJVQtMc)
+[▶ Watch the demo video](https://youtu.be/XqGwWy0rwOs)
 
 ## Features
 
@@ -18,7 +18,7 @@ checkout, built on a REST API with JSON parsing.
 - **Notifications**: in-app notifications with unread badge
 - **Error handling**: loading states and retry on network failure
 
-## Tech Stack
+## Technology Stack
 
 - Flutter and Dart
 - REST API with `http`
@@ -37,14 +37,18 @@ simulated and not sent to a real backend.
   <img src="assets/screenshots/login.jpg" width="200" />
   <img src="assets/screenshots/home.jpg" width="200" />
   <img src="assets/screenshots/product.jpg" width="200" />
-  <img src="assets/screenshots/detail.jpg" width="200" />
 </p>
 <p align="center">
+  <img src="assets/screenshots/detail.jpg" width="200" />
   <img src="assets/screenshots/cart.jpg" width="200" />
   <img src="assets/screenshots/checkout.jpg" width="200" />
+</p>
+<p align="center">
   <img src="assets/screenshots/favorite.jpg" width="200" />
   <img src="assets/screenshots/profile.jpg" width="200" />
   <img src="assets/screenshots/order.jpg" width="200" />
+</p>
+<p align="center">
   <img src="assets/screenshots/payment.jpg" width="200" />
   <img src="assets/screenshots/setting.jpg" width="200" />
   <img src="assets/screenshots/privacy_policy.jpg" width="200" />
@@ -77,9 +81,9 @@ lib/
   config/     app configuration and preferences
   model/      data models (Product, Category, Order, app notification)
   routes/     named route definitions
-  services/   API, auth, cart, order, notification services, favorite services, payment service, product services
+  services/   API, auth, cart, order, favorite, payment, notification services
   views/      screens
-  widgets/    reusable widgets (banner slider, product items, product search delegate, search sort bar, favorite button)
+  widgets/    reusable widgets (banner slider, product card, search bar, favorite button)
   main.dart   app entry point
 ```
 
@@ -92,4 +96,4 @@ lib/
 
 ## Author
 
-Your Name · [GitHub](https://github.com/thimsitha2005-hash)
+Thim Sitha · [GitHub](https://github.com/thimsitha2005-hash) · [YouTube](https://www.youtube.com/channel/UCq2efwULt4-T-ZXy9HhAC6w)
